@@ -24,7 +24,7 @@ flowchart LR
 ## Phase 1: Server and domain (complete)
 
 ### 1. Created the server VM
-![Server VM settings](01-VM_Created.png)
+![Server VM settings](01-VM Created.png)
 
 ### 2. Installed Windows Server 2022 (Desktop Experience)
 ![Server Manager after installation](02-server-installed.png)
