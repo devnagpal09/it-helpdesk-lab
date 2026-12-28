@@ -111,5 +111,5 @@ In the Default Domain Policy, an account locks after 3 invalid attempts for 30 m
 
 ## Next steps
 
-- Restrict the shared folder so only `Staff-Share` members and administrators can open it
+- Test that a user outside Staff-Share is denied access to the shared folder
 - Practice tickets: password reset, missing mapped drive and DNS fault
