@@ -1,6 +1,6 @@
 # IT Help Desk Home Lab
 
-**Status:** Phase 1–2 complete, Phase 3 next
+**Status:** Phase 1–3 complete
 
 ## Goal
 
@@ -58,6 +58,43 @@ I created a `Company` organisational unit with `Users`, `Groups` and `Workstatio
 ### 9. Placed CL01 in the Workstations OU
 ![CL01 in the Workstations OU](09-ad-workstations-ou.png)
 
+## Phase 3: Access, policies and account support (complete)
+
+### 10. Created a security group
+I created the `Staff-Share` group and added Alice Smith (`asmith`) as a member.
+
+![Staff-Share group members](10-ad-security-group.png)
+
+### 11. Set folder permissions
+I gave `Staff-Share` Modify access to `C:\CompanyShare` on DC01.
+
+![CompanyShare security permissions](11-shared-folder-permissions.png)
+
+### 12. Mapped the share with Group Policy
+The `Map-CompanyShare-Drive` policy maps `\\DC01\CompanyShare` as drive Z:.
+
+![Drive map in Group Policy](12-gpo-drive-map.png)
+
+### 13. Confirmed the drive on CL01
+![Company Share mapped as Z: on CL01](13-mapped-drive-cl01.png)
+
+### 14. Set an account lockout policy
+In the Default Domain Policy, an account locks after 3 invalid attempts for 30 minutes.
+
+![Account lockout policy](14-lockout-policy-gpo.png)
+
+## Support ticket: locked account
+
+**Problem:** Alice Smith could not sign in to CL01. The screen said the account was locked out. I triggered this on purpose to practise.
+
+![Locked out message on CL01](15-account-locked-out.png)
+
+**Cause:** too many wrong password attempts under the lockout policy.
+
+**Fix:** in Active Directory Users and Computers, I opened her account and ticked **Unlock account**.
+
+![Unlocking the account](16-account-unlocked-aduc.png)
+
 ## Known issues
 
 - **`nslookup` timeout message:** it shows "DNS request timed out" and "Server: UnKnown" before resolving correctly. A missing reverse lookup zone is the likely cause, which I still need to check.
@@ -69,12 +106,10 @@ I created a `Company` organisational unit with `Users`, `Groups` and `Workstatio
 - A client needs to use the domain's DNS server to find and join the domain.
 - `ping` tests whether a machine is reachable, while `nslookup` tests name resolution.
 - `whoami` confirms whether I am signed in with a domain account.
+- Giving access to a group is easier to manage than giving it to individual users.
+- Group Policy can map drives and set account lockout rules centrally.
 
 ## Next steps
 
-**Phase 3: access, policies and support tickets**
-
-- Shared folder with group-based permissions
-- Mapped drive through Group Policy
-- Account lockout policy
-- Practice tickets: password reset, locked account and DNS fault
+- Restrict the shared folder so only `Staff-Share` members and administrators can open it
+- Practice tickets: password reset, missing mapped drive and DNS fault
