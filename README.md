@@ -83,7 +83,12 @@ In the Default Domain Policy, an account locks after 3 invalid attempts for 30 m
 
 ![Account lockout policy](14-lockout-policy-gpo.png)
 
-## Support ticket: locked account
+### 15. Tested the folder permissions
+A user outside `Staff-Share` was denied access to the share.
+
+![Access denied to CompanyShare](17-access-denied.png)
+
+## Support ticket 1: locked account
 
 **Problem:** Alice Smith could not sign in to CL01. The screen said the account was locked out. I triggered this on purpose to practise.
 
@@ -94,6 +99,33 @@ In the Default Domain Policy, an account locks after 3 invalid attempts for 30 m
 **Fix:** in Active Directory Users and Computers, I opened her account and ticked **Unlock account**.
 
 ![Unlocking the account](16-account-unlocked-aduc.png)
+
+## Support ticket 2: password reset
+
+**Problem:** Bob Jones needed a new password (practice scenario).
+
+**Fix:** I reset it in Active Directory Users and Computers and ticked **User must change password at next logon**, so only he knows his final password.
+
+![Reset password window](18-password-reset-aduc.png)
+![Password changed confirmation](19-password-changed-confirmation.png)
+
+**Check:** at sign-in, CL01 asked him to change the password.
+
+![Password change required at sign-in](20-password-reset.png)
+
+## Support ticket 3: DNS fault
+
+**Problem:** CL01 could not resolve `lab.local`. I caused this on purpose.
+
+![nslookup timing out](21-dns-fault.png)
+
+**Cause:** `nslookup` showed the client using DNS server `192.168.10.99` instead of the domain controller.
+
+**Fix:** I set the DNS server back to `192.168.10.10`.
+
+**Check:** `nslookup lab.local` resolved again.
+
+![nslookup working after the fix](22-dns-restored.png)
 
 ## Known issues
 
@@ -108,8 +140,10 @@ In the Default Domain Policy, an account locks after 3 invalid attempts for 30 m
 - `whoami` confirms whether I am signed in with a domain account.
 - Giving access to a group is easier to manage than giving it to individual users.
 - Group Policy can map drives and set account lockout rules centrally.
+- Permissions should be tested with a user who should not have access.
+- Checking which DNS server a client is using is a quick step when a domain name will not resolve.
 
 ## Next steps
 
-- Test that a user outside `Staff-Share` is denied access to the shared folder
-- Practice tickets: password reset, missing mapped drive and DNS fault
+- Add a DNS reverse lookup zone
+- Practice ticket: missing mapped drive
