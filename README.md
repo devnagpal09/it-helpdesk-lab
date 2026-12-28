@@ -66,7 +66,7 @@ I created the `Staff-Share` group and added Alice Smith (`asmith`) as a member.
 ![Staff-Share group members](10-ad-security-group.png)
 
 ### 11. Set folder permissions
-I gave `Staff-Share` Modify access to `C:\CompanyShare` on DC01.
+I gave `Staff-Share` Modify access to `C:\CompanyShare` on DC01 and removed the general `Users` group, so access is limited to `Staff-Share`, administrators and system accounts.
 
 ![CompanyShare security permissions](11-shared-folder-permissions.png)
 
@@ -111,5 +111,5 @@ In the Default Domain Policy, an account locks after 3 invalid attempts for 30 m
 
 ## Next steps
 
-- Test that a user outside Staff-Share is denied access to the shared folder
+- Test that a user outside `Staff-Share` is denied access to the shared folder
 - Practice tickets: password reset, missing mapped drive and DNS fault
